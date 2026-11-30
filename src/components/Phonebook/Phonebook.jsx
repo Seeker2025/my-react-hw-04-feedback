@@ -1,129 +1,150 @@
-import  React from 'react';
+import  { useEffect, useState } from 'react';
 
 import { PhonebookItem  } from './Phonebook.styled';
-// import { FormSub        } from 'components/AddContact/AddContact';
-import { FindForm       } from 'components/FindContact/FindContact';
+import { FindForm       } from '../FindContact/FindContact';
 import { ContactBl      } from '../ContactBlock/ContactBlock';
-import { FormSub   } from '../AddContact/AddContact';
+import { FormSub        } from '../AddContact/AddContact';
 
 import { nanoid         } from "nanoid";
 
-export class Phonebook extends React.Component{
-    state = {
-    contacts: [
-        {id: 'id-1', name: 'Rosie Simpson',  number: '459-12-56'},
-        {id: 'id-2', name: 'Hermione Kline', number: '443-89-12'},
-        {id: 'id-3', name: 'Eden Clements',  number: '645-17-79'},
-        {id: 'id-4', name: 'Annie Copeland', number: '227-91-26'},
-            ],
-    filter: '',
-    name: '',
-    number: '',
-            }
+export const Phonebook = () =>{
+    // state = {
+    // contacts: [
+    //     {id: 'id-1', name: 'Rosie Simpson',  number: '459-12-56'},
+    //     {id: 'id-2', name: 'Hermione Kline', number: '443-89-12'},
+    //     {id: 'id-3', name: 'Eden Clements',  number: '645-17-79'},
+    //     {id: 'id-4', name: 'Annie Copeland', number: '227-91-26'},
+    //           ],
+    // filter: '',
+    // name: '',
+    // number: '',
+    //         }
+    const [ arr, setArr ] = useState(() =>{
 
-    componentDidMount(){
-    const todos = localStorage.getItem('con');
-    const parsedTodos = JSON.parse(todos);
+        const todos = localStorage.getItem('con')   ;
 
-    if(parsedTodos){
-        this.setState({contacts: parsedTodos })
-      }
-    }   
-    componentDidUpdate( prevState ){
-    if(this.state.contacts !== prevState.contact);
-    localStorage.setItem('con', JSON.stringify(this.state.contacts));
+    if (todos) {
+        return JSON.parse(todos);
+    }
+        return  [
+            {id: 'id-1', name: 'Rosie Simpson',  number: '459-12-56'},
+            {id: 'id-2', name: 'Hermione Kline', number: '443-89-12'},
+            {id: 'id-3', name: 'Eden Clements',  number: '645-17-79'},
+            {id: 'id-4', name: 'Annie Copeland', number: '227-91-26'},
+                ]
+        });
+
+    const [ obj, setObj ] = useState({ name: '', number: ''});
+    
+    const [filter, setFilter] = useState('');
+
+    // componentDidMount(){
+    // const todos = localStorage.getItem('con');
+    // const parsedTodos = JSON.parse(todos);
+
+    // if(parsedTodos){
+    //     this.setState({contacts: parsedTodos })
+    //   }
+    // }   
+
+    // useEffect(()=> {
+    //     const todos = localStorage.getItem('con');
+    //     // const parsedTodos = JSON.parse(todos);
+    //     if(todos){
+    //     setArr(JSON.parse(todos));
+    //              }
+    //     }, []);
+
+    useEffect(() => {
+        localStorage.setItem('con', JSON.stringify(arr));
+        }, [arr]);    
+
+//     componentDidUpdate( prevState ){
+//     if(this.state.contacts !== prevState.contact);
+//     localStorage.setItem('con', JSON.stringify(this.state.contacts));
+//     }  
+
+
+    const handleChangeFilter = e => {
+    setFilter(e.currentTarget.value);
+    };  
+
+    const toFilter = () => {
+        return arr.filter(contact =>
+            contact.name
+                .toLowerCase()
+                .includes(filter.toLowerCase())
+        );
     }     
 
-    toFilter = () => {
-    return this.state.contacts.filter(contact =>
-        contact.name
-            .toLowerCase()
-            .includes(this.state.filter.toLowerCase())
+    const toDelete = id => {
+        setArr(prevState => 
+            prevState.filter(
+                itm => itm.id !== id
+            )
     );
-}     
-
-    toDelete = id => {
-    this.setState(prevState => ({
-        contacts: prevState.contacts.filter(
-            itm => itm.id !== id
-        )
-    }));
 }
 
-    handleChange = e =>{
+    const handleChange = e =>{
         const { name, value } = e.currentTarget;
         console.log(name);
-        // console.log(value);
+        console.log(value);
         // console.log(name==='filter');
         // console.log(typeof(filter));
         // console.log('filter', filter);
         
-        const flag = this.state.contacts.some(itm=>itm.name===value);
-        if(flag && name!=='filter'){
+        const flag = arr.some(itm => itm.name === value);
+        if(flag && name !== 'filter'){
             alert(`${value} is already in contacts.`);
             return
         } 
-        this.setState({ [name]: value });
+        setObj(prev => ({...prev, [name]: value }));
     };
 
-     handleSubmit = e =>{
-        e.preventDefault();
+        const handleSubmit = e =>{
+            e.preventDefault();
 
+            if (!obj.name.trim() || !obj.number.trim()) {
+            alert('Please fill in all fields.');
+            return;
+            }
 
-         const newContact = {
+        const newContact = {
             id: nanoid(),
-            name: this.state.name,
-            number: this.state.number,
+            name: obj.name,
+            number: obj.number
         };
         
-          this.setState(prevState => ({
-            contacts: [...prevState.contacts, newContact],
-            name: '',
-            number: '',
-        }), 
-        
-        () => {
-            console.log(this.state.contacts);
-            console.log(this.state.filter);
-        }
-    );
-    };
+        setArr(prevState => [
+            ...prevState, newContact
+        ])
 
-    render(){
-        const filteredCont = this.toFilter();
+        setObj({ name: '', number: ''})
+        }
+
+        const filteredCont = toFilter();
         return(
+
             <PhonebookItem>
                
-
                         <FormSub 
-                        onSubmit={this.handleSubmit}
-                        handle={this.handleChange}
-                        valName={this.state.name}
-                        valNumb={this.state.number}
+                        onSubmit = {handleSubmit}
+                        handle =   {handleChange}
+                        valName =  {obj.name}
+                        valNumb =  {obj.number}
                         />
 
-               
-
-              
-                  
-                    <FindForm
-                    handle={this.handleChange}
-                    valFiltr={this.state.filter}
-                    /> 
+                        <FindForm
+                        handle = {handleChangeFilter}
+                        valFiltr={filter}
+                        /> 
    
-
-               
-
                         <ContactBl 
                         filtered={filteredCont}
-                        toDelete ={this.toDelete}
+                        toDelete ={toDelete}
                         />
-
-                
-               
 
             </PhonebookItem>
              
         );
     }
-} 
