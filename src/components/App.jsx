@@ -14,7 +14,7 @@ export const App = () => {
       // }}
     >
       {/* React homework template */}
-
+      <h2>Phonebook on hooks</h2>
       <Phonebook/>
 
     </div>

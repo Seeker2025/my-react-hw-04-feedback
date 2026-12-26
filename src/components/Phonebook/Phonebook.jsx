@@ -1,4 +1,4 @@
-import  { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { PhonebookItem  } from './Phonebook.styled';
 import { FindForm       } from '../FindContact/FindContact';
@@ -7,7 +7,7 @@ import { FormSub        } from '../AddContact/AddContact';
 
 import { nanoid         } from "nanoid";
 
-export const Phonebook = () =>{
+export const Phonebook = () => {
     // state = {
     // contacts: [
     //     {id: 'id-1', name: 'Rosie Simpson',  number: '459-12-56'},

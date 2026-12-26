@@ -29,3 +29,7 @@ input::placeholder {
   color: gray; /* Цвет подсказки placeholder */
   padding-left: 5px;
 }
+
+div{
+  padding: 0 !important;
+}
