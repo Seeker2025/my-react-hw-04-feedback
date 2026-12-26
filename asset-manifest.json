@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/my-react-hw-04-feedback/static/css/main.5166e28b.css",
-    "main.js": "/my-react-hw-04-feedback/static/js/main.46498bf5.js",
+    "main.css": "/my-react-hw-04-feedback/static/css/main.fbbd287b.css",
+    "main.js": "/my-react-hw-04-feedback/static/js/main.d976b19f.js",
     "index.html": "/my-react-hw-04-feedback/index.html",
-    "main.5166e28b.css.map": "/my-react-hw-04-feedback/static/css/main.5166e28b.css.map",
-    "main.46498bf5.js.map": "/my-react-hw-04-feedback/static/js/main.46498bf5.js.map"
+    "main.fbbd287b.css.map": "/my-react-hw-04-feedback/static/css/main.fbbd287b.css.map",
+    "main.d976b19f.js.map": "/my-react-hw-04-feedback/static/js/main.d976b19f.js.map"
   },
   "entrypoints": [
-    "static/css/main.5166e28b.css",
-    "static/js/main.46498bf5.js"
+    "static/css/main.fbbd287b.css",
+    "static/js/main.d976b19f.js"
   ]
 }
